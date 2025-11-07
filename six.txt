@@ -1,0 +1,28 @@
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+function App() {
+  const [post, setPost] = useState(null);
+
+  useEffect(() => {
+    axios.get("https://jsonplaceholder.typicode.com/posts/1")
+      .then(r => setPost(r.data));
+  }, []);
+
+  return (
+    <div style={{ textAlign: "center", marginTop: 40 }}>
+      <h2>Axios Fetch Example</h2>
+
+      {post ? (
+        <>
+          <h3>{post.title}</h3>
+          <p>{post.body}</p>
+        </>
+      ) : (
+        <p>Loading...</p>
+      )}
+    </div>
+  );
+}
+
+export default App;

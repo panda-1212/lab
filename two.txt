@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do List</title>
+  <style>
+    body { text-align: center; font-family: Arial; }
+    ul { list-style: none; padding: 0; }
+    li {
+      width: 200px;
+      margin: 5px auto;
+      background: #eee;
+      padding: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>To-Do List</h2>
+
+  <input id="task" placeholder="Enter task">
+  <button onclick="addTask()">Add</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    function addTask() {
+      if (!task.value) return;
+
+      let li = document.createElement("li");
+      li.innerHTML = task.value + " <button onclick='this.parentElement.remove()'>Delete</button>";
+
+      list.appendChild(li);
+      task.value = "";
+    }
+  </script>
+
+</body>
+</html>

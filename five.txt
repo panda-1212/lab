@@ -1,0 +1,64 @@
+
+import { useState } from 'react'
+import './App.css'
+import Header from './Header.jsx'
+import Greeting from './Greeting.jsx' 
+import Footer from './Footer.jsx'
+
+function App() {
+  const [count, setCount] = useState(0)
+
+  return (
+    <>
+      <div>
+         <Header/>
+         <Greeting name="Everyone" />
+         <Greeting name="Anushka"/>
+         <Footer/>
+         function Footer(){
+         return(
+        <footer>
+            <h2>&copy;{new Date().getFullYear()} my project</h2>
+        </footer>
+          );
+
+         }
+
+       export default Footer
+
+           function Greeting(props) {
+              return <h1>Hello , {props.name}!</h1>;
+           }
+
+            export default Greeting;
+
+          
+function Header(){
+     return(
+        <header>
+            <h1> MY WEBSITE</h1>
+            <ul>
+                <li>home</li>
+                <li>about</li>
+                <li>contact us </li>
+                <li> feedback</li>
+            </ul>
+        </header>
+     );
+} 
+
+export default Header
+
+        
+      </div>
+      <div className="card">
+        <button onClick={() => setCount((count) => count + 1)}>
+          count is {count}
+        </button>
+      </div>
+     
+    </>
+  )
+}
+
+export default App

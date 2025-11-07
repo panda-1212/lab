@@ -1,0 +1,46 @@
+import { useState } from "react";
+
+function App() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+
+  function submit(e) {
+    e.preventDefault();
+
+    if (!name || !email) {
+      alert("All fields are required");
+      return;
+    }
+
+    if (!email.includes("@")) {
+      alert("Invalid email");
+      return;
+    }
+
+    alert("Name: " + name + "\nEmail: " + email);
+  }
+
+  return (
+    <form onSubmit={submit} style={{ textAlign: "center", marginTop: 40 }}>
+      <h2>User Registration</h2>
+
+      <input
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        placeholder="Name"
+      />
+      <br /><br />
+
+      <input
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="Email"
+      />
+      <br /><br />
+
+      <button>Submit</button>
+    </form>
+  );
+}
+
+export default App;
